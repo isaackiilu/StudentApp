@@ -10,7 +10,7 @@ class DatabaseHelper(context: Context) :
     SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
 
     companion object {
-        private const val DATABASE_NAME = "students.db"
+        private const val DATABASE_NAME = "student.db"
         private const val DATABASE_VERSION = 1
         private const val TABLE_NAME = "students"
         private const val COL_ID = "id"
@@ -19,10 +19,13 @@ class DatabaseHelper(context: Context) :
     }
 
     override fun onCreate(db: SQLiteDatabase) {
-        val createTable = "CREATE TABLE $TABLE_NAME (" +
-                "$COL_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "$COL_NAME TEXT, " +
-                "$COL_EMAIL TEXT)"
+        val createTable = """
+            CREATE TABLE $TABLE_NAME (
+                $COL_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+                $COL_NAME TEXT,
+                $COL_EMAIL TEXT
+            )
+        """.trimIndent()
         db.execSQL(createTable)
     }
 
@@ -38,12 +41,8 @@ class DatabaseHelper(context: Context) :
             put(COL_EMAIL, email)
         }
         val result = db.insert(TABLE_NAME, null, cv)
+        db.close()
         return result != -1L
-    }
-
-    fun getAllStudents(): Cursor {
-        val db = readableDatabase
-        return db.rawQuery("SELECT * FROM $TABLE_NAME", null)
     }
 
     fun updateStudent(id: Int, name: String, email: String): Boolean {
@@ -53,12 +52,19 @@ class DatabaseHelper(context: Context) :
             put(COL_EMAIL, email)
         }
         val result = db.update(TABLE_NAME, cv, "$COL_ID=?", arrayOf(id.toString()))
+        db.close()
         return result > 0
     }
 
     fun deleteStudent(id: Int): Boolean {
         val db = writableDatabase
         val result = db.delete(TABLE_NAME, "$COL_ID=?", arrayOf(id.toString()))
+        db.close()
         return result > 0
+    }
+
+    fun getAllStudents(): Cursor {
+        val db = readableDatabase
+        return db.rawQuery("SELECT * FROM $TABLE_NAME", null)
     }
 }

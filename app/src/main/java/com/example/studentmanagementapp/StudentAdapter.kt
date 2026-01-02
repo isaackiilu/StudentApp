@@ -3,7 +3,7 @@ package com.example.studentmanagementapp
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
@@ -24,16 +24,16 @@ class StudentAdapter(
         holder.name.text = student.name
         holder.email.text = student.email
 
-        holder.btnUpdate.setOnClickListener { onUpdateClick(student) }
+        holder.btnEdit.setOnClickListener { onUpdateClick(student) }
         holder.btnDelete.setOnClickListener { onDeleteClick(student) }
     }
 
     override fun getItemCount(): Int = studentList.size
 
     class StudentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val name: TextView = itemView.findViewById(R.id.textName)
-        val email: TextView = itemView.findViewById(R.id.textEmail)
-        val btnUpdate: Button = itemView.findViewById(R.id.btnUpdate)
-        val btnDelete: Button = itemView.findViewById(R.id.btnDelete)
+        val name: TextView = itemView.findViewById(R.id.tvName)
+        val email: TextView = itemView.findViewById(R.id.tvEmail)
+        val btnEdit: ImageView = itemView.findViewById(R.id.btnEdit)
+        val btnDelete: ImageView = itemView.findViewById(R.id.btnDelete)
     }
 }
